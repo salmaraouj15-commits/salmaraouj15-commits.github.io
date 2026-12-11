@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salma Raouj — Portfolio 2026</title>
+  <meta name="description" content="Salma Raouj, ingénieure en Génie Digital et Intelligence Artificielle. Portfolio 2026." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+/* =========================================================
+   Portfolio — Salma Raouj
+   Thème : Dark Cosmic + Lavender
+   ========================================================= */
+:root {
+  --cosmic-950: #050314;
+  --cosmic-900: #07041a;
+  --cosmic-800: #0e0828;
+  --cosmic-700: #1a1042;
+  --cosmic-600: #261758;
+
+  --lavender-100: #f1ebff;
+  --lavender-200: #e0d4ff;
+  --lavender-300: #c9b6ff;
+  --lavender-400: #b19cff;
+  --lavender-500: #9b7fe8;
+  --lavender-600: #7a5bd0;
+
+  --muted: rgba(241, 235, 255, .62);
+  --line: rgba(201, 182, 255, .16);
+
+  --serif: "Cormorant Garamond", serif;
+  --script: "Pinyon Script", cursive;
+  --sans: "Inter", system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--cosmic-900);
+  color: var(--lavender-100);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+::selection { background: var(--lavender-500); color: #fff; }
+
+/* ---------- Curseur lumineux ---------- */
+.cursor {
+  position: fixed; top: 0; left: 0; z-index: 999;
+  width: 22px; height: 22px; margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--lavender-300), var(--lavender-500));
+  box-shadow: 0 0 25px 6px rgba(177, 156, 255, .55);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: width .25s, height .25s, margin .25s, opacity .3s;
+  opacity: 0;
+}
+.cursor.is-big { width: 56px; height: 56px; margin: -28px 0 0 -28px; opacity: .6; }
+@media (hover: none) { .cursor { display: none; } }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .8rem;
+  padding: .95rem 1.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--lavender-400);
+  background: linear-gradient(120deg, var(--lavender-500), var(--lavender-600));
+  color: #fff; font-weight: 500; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 10px 40px -10px rgba(155, 127, 232, .8);
+  transition: transform .3s, box-shadow .3s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px -8px rgba(177, 156, 255, .9); }
+
+/* ---------- Sélecteur de langue FR / ANG ---------- */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: .2rem;
+  padding: .24rem; border-radius: 999px;
+  background: rgba(155, 127, 232, .12);
+  border: 1px solid var(--line);
+}
+.lang-btn {
+  border: 0; background: transparent; cursor: pointer;
+  padding: .34rem .72rem; border-radius: 999px;
+  font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .1em;
+  color: var(--muted); transition: background .25s, color .25s;
+}
+.lang-btn:hover { color: var(--lavender-100); }
+.lang-btn.is-active {
+  background: linear-gradient(120deg, var(--lavender-500), var(--lavender-600));
+  color: #fff;
+}
+
+/* ---------- Navbar ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  padding: 1.4rem 4vw;
+  transition: background .3s, padding .3s, backdrop-filter .3s;
+}
+.nav.is-scrolled {
+  background: rgba(7, 4, 26, .72);
+  backdrop-filter: blur(14px);
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--line);
+}
+.nav__logo { font-family: var(--script); font-size: 2.1rem; line-height: 1; color: var(--lavender-200); }
+.nav__logo span { color: var(--lavender-400); }
+.nav__status {
+  margin-right: auto; margin-left: .8rem;
+  font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); line-height: 1.5;
+}
+.nav__status i {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: .4rem;
+  background: #7dffb2; box-shadow: 0 0 10px #7dffb2;
+}
+.nav__links { display: flex; gap: 2.2rem; font-size: .85rem; }
+.nav__links a { position: relative; color: var(--lavender-200); }
+.nav__links a::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px;
+  background: var(--lavender-400); transition: width .3s;
+}
+.nav__links a:hover::after { width: 100%; }
+
+.nav__burger { display: none; background: none; border: 0; width: 34px; height: 24px; position: relative; cursor: pointer; }
+.nav__burger span { position: absolute; left: 0; width: 100%; height: 2px; background: var(--lavender-200); transition: .3s; }
+.nav__burger span:first-child { top: 6px; }
+.nav__burger span:last-child { bottom: 6px; }
+.nav__burger.is-open span:first-child { top: 11px; transform: rotate(45deg); }
+.nav__burger.is-open span:last-child { bottom: 11px; transform: rotate(-45deg); }
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative; min-height: 100vh;
+  display: grid; place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(155, 127, 232, .35), transparent 45%),
+    radial-gradient(ellipse at 85% 80%, rgba(177, 156, 255, .25), transparent 50%),
+    radial-gradient(ellipse at 50% 50%, var(--cosmic-700), var(--cosmic-900) 75%);
+}
+
+.stars, .stars::before, .stars::after {
+  content: ""; position: absolute; inset: 0; background-repeat: repeat; pointer-events: none;
+}
+.stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 90px 120px, var(--lavender-200), transparent),
+    radial-gradient(1.5px 1.5px at 160px 60px, #fff, transparent),
+    radial-gradient(1px 1px at 230px 180px, var(--lavender-300), transparent),
+    radial-gradient(1px 1px at 300px 90px, #fff, transparent);
+  background-size: 320px 220px; opacity: .7;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+.stars::before {
+  background-image:
+    radial-gradient(1px 1px at 60px 80px, #fff, transparent),
+    radial-gradient(2px 2px at 180px 150px, var(--lavender-400), transparent),
+    radial-gradient(1px 1px at 270px 30px, #fff, transparent);
+  background-size: 410px 290px; opacity: .6;
+  animation: twinkle 9s ease-in-out infinite alternate-reverse;
+}
+.stars::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 110px 200px, var(--lavender-200), transparent),
+    radial-gradient(1px 1px at 350px 120px, #fff, transparent);
+  background-size: 520px 360px; opacity: .5;
+}
+@keyframes twinkle { from { opacity: .35; } to { opacity: .9; } }
+
+.glow {
+  position: absolute; width: min(55vw, 620px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(177, 156, 255, .45), transparent 65%);
+  filter: blur(40px); z-index: 1; bottom: 4%;
+}
+
+.stage {
+  position: relative; z-index: 2; width: 100%;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  align-items: end; place-items: end center;
+  padding-top: 90px;
+}
+
+/* Le nom passe DEVANT la photo */
+.name {
+  grid-area: 1 / 1; justify-self: center; align-self: end;
+  margin-bottom: 11vh;
+  z-index: 3; pointer-events: none;
+  font-family: var(--script); font-weight: 400;
+  font-size: clamp(4.2rem, 18vw, 15rem);
+  line-height: 1.3; padding: 0 .15em .1em; white-space: nowrap;
+  background: linear-gradient(120deg, var(--lavender-300) 0%, var(--lavender-500) 50%, var(--lavender-600) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 18px rgba(7, 4, 26, .75)) drop-shadow(0 0 30px rgba(177, 156, 255, .35));
+  animation: rise 1.4s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* La photo (sans fond) reste derrière, au centre */
+.portrait {
+  grid-area: 1 / 1; z-index: 2;
+  height: min(82vh, 720px); width: auto; object-fit: contain;
+  align-self: end; justify-self: center;
+  filter: drop-shadow(0 20px 50px rgba(0, 0, 0, .55));
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 100%), linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+  animation: rise 1.6s .15s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.tag {
+  position: absolute; z-index: 3; top: 24%;
+  font-family: var(--serif); font-size: clamp(.8rem, 1.6vw, 1.3rem);
+  letter-spacing: .35em; text-transform: uppercase; font-weight: 600; color: var(--lavender-200);
+}
+.tag.left { left: 3vw; }
+.tag.right { right: 3vw; text-align: right; }
+.tag small { display: block; margin-top: .6rem; font-size: .75em; letter-spacing: .2em; color: var(--lavender-400); }
+
+.btn--hero { position: absolute; z-index: 4; left: 3vw; bottom: 9%; padding: .8rem 1.5rem; }
+
+.scroll {
+  position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 4;
+  font-size: .7rem; letter-spacing: .4em; text-transform: uppercase; color: var(--lavender-300); opacity: .85;
+}
+.scroll::after {
+  content: ""; display: block; width: 1px; height: 30px; margin: 8px auto 0;
+  background: linear-gradient(var(--lavender-300), transparent);
+  animation: drop 1.8s ease-in-out infinite;
+}
+@keyframes drop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Cartes récap (page de garde) ---------- */
+.recap {
+  position: relative; z-index: 5;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem;
+  padding: 2.5rem 6vw;
+  background: var(--cosmic-950);
+  border-top: 1px solid var(--line);
+}
+.recap__card {
+  display: flex; align-items: center; gap: 1.2rem; text-align: left; cursor: pointer;
+  padding: 1.3rem 1.5rem; border-radius: 18px;
+  background: rgba(155, 127, 232, .07); border: 1px solid var(--line);
+  color: inherit; font: inherit;
+  transition: transform .3s, border-color .3s, background .3s, box-shadow .3s;
+}
+.recap__card:hover {
+  transform: translateY(-4px); border-color: var(--lavender-400);
+  background: rgba(155, 127, 232, .16); box-shadow: 0 20px 50px -20px rgba(155, 127, 232, .6);
+}
+.recap__icon {
+  flex: none; width: 3.4rem; height: 3.4rem; border-radius: 14px;
+  display: grid; place-items: center; font-size: 1.35rem; color: var(--lavender-100);
+  background: linear-gradient(135deg, var(--lavender-500), var(--lavender-600));
+  box-shadow: 0 8px 24px -8px rgba(155, 127, 232, .9);
+}
+.recap__n { display: block; font-family: var(--serif); font-size: 1.7rem; font-weight: 700; line-height: 1.1; color: var(--lavender-200); }
+.recap__d { display: block; font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+
+/* ---------- Bandeau défilant ---------- */
+.band {
+  overflow: hidden; white-space: nowrap;
+  background: linear-gradient(90deg, var(--cosmic-800), var(--lavender-600), var(--cosmic-800));
+  padding: 1.6rem 0; border-block: 1px solid var(--line);
+}
+.band__track { display: inline-flex; animation: marquee 32s linear infinite; }
+.band__track span {
+  font-family: var(--serif); font-weight: 600; text-transform: uppercase; letter-spacing: .14em;
+  font-size: clamp(1.2rem, 3vw, 2rem); padding-right: 4rem;
+}
+.band em { font-family: var(--script); font-style: normal; text-transform: none; letter-spacing: 0; font-size: 1.5em; color: var(--lavender-100); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+.section { padding: clamp(5rem, 11vw, 9rem) 6vw; position: relative; }
+.title {
+  font-family: var(--serif); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: 1; letter-spacing: .02em; margin-bottom: 4rem;
+}
+.title span { color: var(--lavender-400); }
+.title i { font-style: normal; color: var(--lavender-400); font-size: .5em; margin-right: .5rem; vertical-align: middle; }
+
+/* Reveal au scroll */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- À propos ---------- */
+.about__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 5vw; align-items: start; }
+.about__text { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--muted); font-weight: 300; position: sticky; top: 120px; }
+.about__text strong { color: var(--lavender-200); font-weight: 500; }
+.service { padding: 2rem 0; border-top: 1px solid var(--line); transition: padding-left .4s; }
+.service:last-child { border-bottom: 1px solid var(--line); }
+.service:hover { padding-left: 1.2rem; }
+.service__n { font-size: .75rem; letter-spacing: .2em; color: var(--lavender-400); }
+.service h3 { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.3rem); margin: .3rem 0 .5rem; }
+.service p { color: var(--muted); font-weight: 300; max-width: 46ch; }
+
+/* ---------- Parcours ---------- */
+.parcours { background: linear-gradient(180deg, var(--cosmic-900), var(--cosmic-800) 50%, var(--cosmic-900)); }
+.timeline { position: relative; max-width: 1100px; }
+.timeline::before {
+  content: ""; position: absolute; left: 28%; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(var(--lavender-400), transparent);
+}
+.step { display: grid; grid-template-columns: 28% 1fr; padding: 2.5rem 0; position: relative; }
+.step__when { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; padding-right: 2rem; }
+.step__when small { display: block; font-family: var(--sans); font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--lavender-400); margin-top: .3rem; }
+.step__dot {
+  position: absolute; left: 28%; top: 3.1rem; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%;
+  background: var(--lavender-400); box-shadow: 0 0 0 6px rgba(177, 156, 255, .15), 0 0 22px var(--lavender-400);
+}
+.step__what { padding-left: 3rem; }
+.step__what h3 { font-family: var(--serif); font-size: 1.9rem; margin-bottom: .6rem; }
+.step__what p { color: var(--muted); font-weight: 300; max-width: 52ch; }
+
+/* ---------- PORTFOLIO SHOWCASE ---------- */
+.showcase__head { text-align: center; max-width: 42rem; margin: 0 auto 2.5rem; }
+.showcase__head .title { margin-bottom: 1rem; }
+.showcase__head p { color: var(--muted); font-weight: 300; }
+
+.tabs-wrap { display: flex; justify-content: center; margin-bottom: 3.5rem; }
+.tabs {
+  display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .3rem;
+  padding: .4rem; border-radius: 18px;
+  background: rgba(155, 127, 232, .07); border: 1px solid var(--line);
+}
+.tab-btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .7rem 1.35rem; border: 0; border-radius: 13px; cursor: pointer;
+  background: none; color: var(--muted); font: 600 .85rem var(--sans); letter-spacing: .04em;
+  transition: all .25s;
+}
+.tab-btn:hover { color: var(--lavender-100); }
+.tab-btn.active {
+  background: linear-gradient(120deg, var(--lavender-500), var(--lavender-600));
+  color: #fff; box-shadow: 0 8px 24px -8px rgba(155, 127, 232, .9);
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeUp .5s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+.card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px; border: 1px solid var(--line);
+  background: rgba(155, 127, 232, .06);
+  transition: transform .4s, border-color .4s, box-shadow .4s;
+}
+.card:hover { transform: translateY(-6px); border-color: var(--lavender-400); box-shadow: 0 30px 70px -25px rgba(155, 127, 232, .6); }
+.card__body { padding: 1.6rem; display: flex; flex-direction: column; flex: 1; gap: .5rem; }
+.card__cat { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lavender-400); }
+.card h3 { font-family: var(--serif); font-size: 1.65rem; line-height: 1.15; }
+.card__sub { font-size: .85rem; color: var(--lavender-300); }
+.card p { color: var(--muted); font-weight: 300; font-size: .92rem; }
+.card ul.bul { margin: .3rem 0 .6rem; display: grid; gap: .45rem; }
+.card ul.bul li { position: relative; padding-left: 1.1rem; color: var(--muted); font-weight: 300; font-size: .88rem; }
+.card ul.bul li::before { content: "✦"; position: absolute; left: 0; top: 0; font-size: .65rem; color: var(--lavender-400); line-height: 1.9; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .8rem; }
+.chips li { font-size: .72rem; padding: .3rem .85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--lavender-200); }
+.link { align-self: flex-start; margin-top: .9rem; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--lavender-300); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.link:hover { color: #fff; }
+
+/* visuels des cartes projets */
+.project__visual {
+  aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; overflow: hidden; position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.project__visual b {
+  position: relative; z-index: 1; font-family: var(--script); font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.1; color: var(--lavender-100);
+  text-shadow: 0 0 30px rgba(177, 156, 255, .7);
+}
+.project__visual::before {
+  content: ""; position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 80px 90px, var(--lavender-200), transparent);
+  background-size: 110px 110px;
+}
+.card:hover .project__visual b { transform: scale(1.06); }
+.project__visual b { transition: transform .5s; }
+.v1 { background: radial-gradient(circle at 25% 20%, var(--lavender-500), transparent 55%), linear-gradient(135deg, var(--cosmic-700), var(--cosmic-950)); }
+.v2 { background: radial-gradient(circle at 80% 25%, var(--lavender-400), transparent 55%), linear-gradient(135deg, var(--cosmic-600), var(--cosmic-900)); }
+.v3 { background: radial-gradient(circle at 50% 90%, var(--lavender-600), transparent 60%), linear-gradient(135deg, var(--cosmic-800), var(--cosmic-950)); }
+
+/* visuels des certificats (image facultative par-dessus l'icône) */
+.cert__img {
+  aspect-ratio: 4 / 3; position: relative; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 30%, rgba(155, 127, 232, .45), transparent 65%), linear-gradient(135deg, var(--cosmic-700), var(--cosmic-950));
+  border-bottom: 1px solid var(--line);
+}
+.cert__img > i { font-size: 3.6rem; color: var(--lavender-300); opacity: .9; }
+.cert__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cert__year { position: absolute; top: 12px; right: 12px; z-index: 2; font-size: .7rem; letter-spacing: .12em; padding: .25rem .7rem; border-radius: 999px; background: rgba(7, 4, 26, .7); border: 1px solid var(--line); color: var(--lavender-200); }
+.card--todo { border-style: dashed; }
+
+/* expériences */
+.exp__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+.exp__date { font-size: .8rem; font-weight: 600; letter-spacing: .08em; color: var(--lavender-300); }
+.exp__top i { font-size: 1.3rem; color: var(--lavender-400); }
+.card--exp .card__body { padding: 1.8rem; }
+
+/* outils & compétences */
+.tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem; }
+.tile {
+  text-align: center; padding: 1.4rem 1rem; border-radius: 18px;
+  background: rgba(155, 127, 232, .06); border: 1px solid var(--line);
+  transition: transform .3s, border-color .3s, background .3s;
+}
+.tile:hover { transform: translateY(-4px); border-color: var(--lavender-400); background: rgba(155, 127, 232, .16); }
+.tile i, .tile .tile__t { font-size: 2rem; color: var(--lavender-300); line-height: 1; display: inline-block; }
+.tile .tile__t { font-family: var(--serif); font-weight: 700; font-size: 2rem; }
+.tile p { margin-top: .8rem; font-weight: 600; font-size: .9rem; }
+.tile small { display: block; font-size: .72rem; color: var(--muted); }
+
+.skillbox {
+  margin-top: 2.5rem; padding: 2rem; border-radius: 20px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+  border: 1px solid var(--line); background: rgba(155, 127, 232, .05);
+}
+.skillbox h4 { font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--lavender-400); font-weight: 600; margin-bottom: .8rem; }
+.skillbox h4 i { margin-right: .5rem; }
+.skillbox li { color: var(--muted); font-weight: 300; font-size: .9rem; padding: .2rem 0; }
+
+/* ---------- Contact ---------- */
+.contact {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 4vw; align-items: end; overflow: hidden;
+  background: radial-gradient(ellipse at 80% 100%, rgba(155, 127, 232, .3), transparent 55%), var(--cosmic-900);
+}
+.contact__title { font-family: var(--serif); font-weight: 700; text-transform: uppercase; font-size: clamp(2.8rem, 8vw, 6.6rem); line-height: 1; }
+.contact__title span { color: var(--lavender-400); }
+.contact__side { display: grid; gap: 1.6rem; justify-items: start; padding-bottom: .8rem; }
+.socials { display: flex; gap: 1.4rem; }
+.socials a { font-size: .85rem; color: var(--lavender-200); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: .3s; }
+.socials a:hover { color: #fff; border-color: var(--lavender-400); }
+.mail { color: var(--muted); font-size: .9rem; }
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; padding: 2rem 4vw 2.5rem; overflow: hidden; border-top: 1px solid var(--line); background: var(--cosmic-950); }
+.footer__big {
+  font-family: var(--script); white-space: nowrap; line-height: 1.3;
+  font-size: clamp(4rem, 20vw, 17rem);
+  background: linear-gradient(180deg, rgba(201, 182, 255, .4), rgba(201, 182, 255, 0));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.footer p { font-size: .75rem; color: var(--muted); letter-spacing: .1em; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .skillbox { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .nav__status { display: none; }
+  .nav__burger { display: block; }
+  .nav__links {
+    position: fixed; inset: 0 0 0 auto; width: min(78vw, 320px); flex-direction: column; justify-content: center; gap: 2rem;
+    padding: 2rem; font-size: 1.3rem; background: rgba(7, 4, 26, .96); backdrop-filter: blur(16px);
+    border-left: 1px solid var(--line); transform: translateX(100%); transition: transform .4s;
+  }
+  .nav__links.is-open { transform: none; }
+  .about__grid, .contact { grid-template-columns: 1fr; }
+  .about__text { position: static; }
+  .recap { grid-template-columns: 1fr; padding: 2rem 6vw; }
+  .timeline::before, .step__dot { left: 8px; }
+  .step { grid-template-columns: 1fr; padding-left: 2.2rem; }
+  .step__what { padding-left: 0; margin-top: .6rem; }
+}
+@media (max-width: 700px) {
+  .cards { grid-template-columns: 1fr; }
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+  .skillbox { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .stage { align-items: end; padding-top: 70px; min-height: 100vh; }
+  .name {
+    align-self: end; margin-bottom: 15vh; text-align: center; white-space: nowrap;
+    font-size: 17vw; line-height: 1.2; padding: 0 .1em .1em;
+  }
+  .portrait { height: 62vh; }
+  .glow { width: 90vw; bottom: 8%; }
+  .tag { top: 13vh; font-size: .62rem; letter-spacing: .2em; }
+  .tag small { letter-spacing: .1em; }
+  .btn--hero { left: 50%; transform: translateX(-50%); bottom: 5%; white-space: nowrap; }
+  .btn--hero:hover { transform: translateX(-50%) translateY(-3px); }
+  .scroll { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+  </style>
+</head>
+
+<body>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo">Salma<span>.</span></a>
+    <p class="nav__status" data-i18n="navStatus"><i></i> Disponible pour<br />stages &amp; collaborations</p>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#about" data-i18n="navAbout">À propos</a>
+      <a href="#parcours" data-i18n="navParcours">Parcours</a>
+      <a href="#portfolio" data-i18n="navPortfolio">Portfolio</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Choix de langue" data-i18n-aria="langAria">
+      <button type="button" class="lang-btn is-active" data-lang="fr" onclick="setLang('fr')">FR</button>
+      <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">ANG</button>
+    </div>
+
+    <button class="nav__burger" id="burger" aria-label="Menu" data-i18n-aria="menuAria"><span></span><span></span></button>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="stars"></div>
+    <div class="glow"></div>
+
+    <img class="portrait" src="photo.png" alt="Portrait de Salma Raouj" data-i18n-alt="portraitAlt" />
+    <h1 class="name">Salma Raouj</h1>
+
+    <p class="tag left" data-i18n="tagLeft">Portfolio<small>Génie Digital &amp; IA</small></p>
+    <p class="tag right" data-i18n="tagRight">2026<small>Ingénieure</small></p>
+
+    <a class="btn btn--hero" id="cvBtn" href="./cv-fr.pdf" download="cv-fr.pdf" target="_blank" rel="noopener" data-i18n="cvBtn">Télécharger mon CV <span>↗</span></a>
+    <a class="scroll" href="#about" data-i18n="scroll">Scroll</a>
+  </section>
+
+  <!-- ============ RÉCAP (page de garde) ============ -->
+  <section class="recap" aria-label="Aperçu du portfolio" data-i18n-aria="recapAria">
+    <button class="recap__card" onclick="openTab('certs', true)">
+      <span class="recap__icon"><i class="fa-solid fa-award"></i></span>
+      <span><span class="recap__n" data-i18n="recapCertsN">7 Certifications</span><span class="recap__d" data-i18n="recapCertsD">DELF C1, FABLAB, LVMH, IBM…</span></span>
+    </button>
+    <button class="recap__card" onclick="openTab('exp', true)">
+      <span class="recap__icon"><i class="fa-solid fa-briefcase"></i></span>
+      <span><span class="recap__n" data-i18n="recapExpN">6 Expériences</span><span class="recap__d" data-i18n="recapExpD">Événementiel, service client, stage MPSC…</span></span>
+    </button>
+    <button class="recap__card" onclick="openTab('projects', true)">
+      <span class="recap__icon"><i class="fa-solid fa-diagram-project"></i></span>
+      <span><span class="recap__n" data-i18n="recapProjN">3 Projets</span><span class="recap__d" data-i18n="recapProjD">MEDIEXPERT, SUPCARD, IRM 3D</span></span>
+    </button>
+  </section>
+
+  <!-- ============ BANDEAU ============ -->
+  <section class="band">
+    <div class="band__track">
+      <span data-i18n="bandText">Innover <em>grâce à</em> l'intelligence artificielle</span>
+      <span data-i18n="bandText">Innover <em>grâce à</em> l'intelligence artificielle</span>
+      <span data-i18n="bandText">Innover <em>grâce à</em> l'intelligence artificielle</span>
+      <span data-i18n="bandText">Innover <em>grâce à</em> l'intelligence artificielle</span>
+    </div>
+  </section>
+
+  <!-- ============ À PROPOS / WHAT I DO ============ -->
+  <section class="section about" id="about">
+    <h2 class="title reveal" data-i18n="aboutTitle">Ce que <span>je fais</span> /</h2>
+
+    <div class="about__grid">
+      <p class="about__text reveal" data-i18n="aboutBio">
+        Actrice proactive de la <strong>transformation digitale</strong> et de l’<strong>innovation</strong>,
+        avec un intérêt particulier pour l’<strong>intelligence artificielle</strong>.
+        Esprit analytique, leadership et vision stratégique à long terme, je m’attache à transformer les idées
+        en plans d’action concrets, à piloter la performance à travers des KPI et à contribuer à une prise de décision
+        éclairée pour accompagner le changement et créer de la valeur.
+      </p>
+
+      <ul class="services">
+        <li class="service reveal">
+          <span class="service__n">( 01 )</span>
+          <h3 data-i18n="s1Title">Intelligence Artificielle appliquée</h3>
+          <p data-i18n="s1Desc">Conception et exploitation de modèles d'IA appliqués aux données complexes pour soutenir l'analyse, la prévention et l'aide à la décision.</p>
+        </li>
+        <li class="service reveal">
+          <span class="service__n">( 02 )</span>
+          <h3 data-i18n="s2Title">Data science, analyse et valorisation des données</h3>
+          <p data-i18n="s2Desc">Exploration, structuration et analyse des données pour en extraire des enseignements fiables et créer de la valeur.</p>
+        </li>
+        <li class="service reveal">
+          <span class="service__n">( 03 )</span>
+          <h3 data-i18n="s3Title">Pilotage de la performance (KPI &amp; BI)</h3>
+          <p data-i18n="s3Desc">Définition d'indicateurs et création de tableaux de bord pour suivre la performance et éclairer les décisions.</p>
+        </li>
+        <li class="service reveal">
+          <span class="service__n">( 04 )</span>
+          <h3 data-i18n="s4Title">Développement de solutions numériques intelligentes</h3>
+          <p data-i18n="s4Desc">Conception d'applications et d'outils numériques intelligents, du prototype à la solution utilisable au quotidien.</p>
+        </li>
+        <li class="service reveal">
+          <span class="service__n">( 05 )</span>
+          <h3 data-i18n="s5Title">Transformation digitale</h3>
+          <p data-i18n="s5Desc">Accompagnement du changement et déploiement de solutions numériques pour moderniser les pratiques et créer de la valeur.</p>
+        </li>
+        <li class="service reveal">
+          <span class="service__n">( 06 )</span>
+          <h3 data-i18n="s6Title">Systèmes d'information et digitalisation des organisations</h3>
+          <p data-i18n="s6Desc">Compréhension des circuits de données et des processus pour digitaliser, fiabiliser et optimiser le fonctionnement des organisations.</p>
+        </li>
+        <li class="service reveal">
+          <span class="service__n">( 07 )</span>
+          <h3 data-i18n="s7Title">Gestion de projets et amélioration des processus</h3>
+          <p data-i18n="s7Desc">Transformation des idées en plans d'action concrets, avec méthodes agiles, suivi rigoureux et amélioration continue des processus.</p>
+        </li>
+        <li class="service reveal">
+          <span class="service__n">( 08 )</span>
+          <h3 data-i18n="s8Title">Protection &amp; sécurité des données sensibles</h3>
+          <p data-i18n="s8Desc">Attention portée à la confidentialité, à la sécurité et à l'usage responsable des données critiques.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PARCOURS ============ -->
+  <section class="section parcours" id="parcours">
+    <h2 class="title reveal" data-i18n="parcoursTitle">Mon <span>parcours</span> /</h2>
+
+    <div class="timeline">
+      <article class="step reveal">
+        <div class="step__when" data-i18n="step1When">En cours<small>Cycle ingénieur</small></div>
+        <div class="step__dot"></div>
+        <div class="step__what">
+          <h3 data-i18n="step1Title">Génie Digital &amp; Intelligence Artificielle</h3>
+          <p data-i18n="step1Desc">Formation d'ingénieure à la croisée du numérique, de l'intelligence artificielle et des systèmes intelligents&nbsp;: data science, développement logiciel et systèmes d'information.</p>
+        </div>
+      </article>
+
+      <article class="step reveal">
+        <div class="step__when" data-i18n="step2When">Avant<small>Cycle préparatoire</small></div>
+        <div class="step__dot"></div>
+        <div class="step__what">
+          <h3 data-i18n="step2Title">Classes préparatoires intégrées</h3>
+          <p data-i18n="step2Desc">Socle solide en mathématiques, physique et informatique, ainsi que la rigueur et la méthode de travail qui guident mes projets aujourd'hui.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO SHOWCASE ============ -->
+  <section class="section" id="portfolio">
+    <div class="showcase__head reveal">
+      <h2 class="title" data-i18n="showcaseTitle">Portfolio <span>Showcase</span></h2>
+      <p data-i18n="showcaseSub">Mes projets, mes certifications, mes expériences et les outils que je maîtrise.</p>
+    </div>
+
+    <div class="tabs-wrap reveal">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="projects" onclick="openTab('projects')"><i class="fa-solid fa-diagram-project"></i><span data-i18n="tabProjects">Projets</span></button>
+        <button class="tab-btn" data-tab="certs" onclick="openTab('certs')"><i class="fa-solid fa-certificate"></i><span data-i18n="tabCerts">Certifications</span></button>
+        <button class="tab-btn" data-tab="exp" onclick="openTab('exp')"><i class="fa-solid fa-briefcase"></i><span data-i18n="tabExp">Expériences</span></button>
+        <button class="tab-btn" data-tab="tech" onclick="openTab('tech')"><i class="fa-solid fa-laptop-code"></i><span data-i18n="tabTech">Compétences &amp; Outils</span></button>
+      </div>
+    </div>
+
+    <!-- ===== Projets ===== -->
+    <div id="tab-projects" class="tab-panel active">
+      <div class="cards">
+        <article class="card">
+          <div class="project__visual v1"><b>Medi<br />Expert</b></div>
+          <div class="card__body">
+            <span class="card__cat" data-i18n="p1Cat">IA Symbolique · Systèmes Intelligents</span>
+            <h3>MEDIEXPERT</h3>
+            <p class="card__sub" data-i18n="p1Sub">Système expert à base de règles pour la préparation administrative de rendez-vous médicaux</p>
+            <ul class="bul" data-i18n="p1List">
+              <li>Assistant intelligent de préparation de dossier patient, IA symbolique.</li>
+              <li>Moteur d'inférence à chaînage avant appliqué à l'administration.</li>
+            </ul>
+            <ul class="chips">
+              <li data-i18n="chipSymAi">IA symbolique</li>
+              <li data-i18n="chipExpert">Système expert</li>
+              <li data-i18n="chipForward">Chaînage avant</li>
+            </ul>
+            <a href="#contact" class="link" data-i18n="seeProject">Voir le projet <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="project__visual v2"><b>Sup<br />Card</b></div>
+          <div class="card__body">
+            <span class="card__cat" data-i18n="p2Cat">Systèmes Embarqués · NFC / RFID</span>
+            <h3 data-i18n="p2Title">SUPCARD — Carte NFC Campus Intelligent</h3>
+            <p data-i18n="p2Desc">Système complet de paiement et de conversion monétaire en points numériques pour le campus (Buvette, Pressing, Salle de sport). Conception matérielle, modélisation SADT/FAST, module RFID RC522 et microcontrôleur Arduino.</p>
+            <ul class="chips">
+              <li>Arduino</li>
+              <li>NFC / RFID RC522</li>
+              <li data-i18n="chipCrypto">Cryptage</li>
+              <li>SADT / FAST</li>
+            </ul>
+            <a href="#contact" class="link" data-i18n="seeProject">Voir le projet <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="project__visual v3"><b>IRM<br />3D Tumor</b></div>
+          <div class="card__body">
+            <span class="card__cat" data-i18n="p3Cat">IRM · Imagerie 3D</span>
+            <h3 data-i18n="p3Title">Segmentation semi-automatique et volumétrie d'une tumeur cérébrale par croissance de région</h3>
+            <p data-i18n="p3Desc">Placement d'un germe dans la tumeur, croissance de région avec intervalle d'intensité réglable, post-traitement morphologique (fermeture), calcul du volume tumoral (mL), superposition colorée du masque sur l'IRM et rendu 3D de la tumeur ; étude de la sensibilité du résultat au seuil choisi.</p>
+            <ul class="chips">
+              <li>SoView2DMarkerEditor</li>
+              <li>RegionGrowing</li>
+              <li>Morphology</li>
+              <li>CalculateVolume</li>
+              <li>SoView2DOverlay</li>
+              <li>WEMIsoSurface</li>
+              <li>SoWEMRenderer</li>
+              <li>View3D</li>
+            </ul>
+            <a href="#contact" class="link" data-i18n="seeProject">Voir le projet <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ===== Certifications ===== -->
+    <div id="tab-certs" class="tab-panel">
+      <div class="cards">
+        <article class="card">
+          <div class="cert__img"><i class="fa-solid fa-language"></i><img src="certifs/delf-c1.jpg" alt="DELF C1" data-i18n-alt="cDelfAlt" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="card__body">
+            <span class="card__cat" data-i18n="cDelfCat">Langue Française · Certification Officielle</span>
+            <h3>DELF C1</h3>
+            <span class="card__sub" data-i18n="cDelfSub">Diplôme d'Études en Langue Française — Niveau C1</span>
+            <ul class="bul" data-i18n="cDelfList">
+              <li>Maîtrise approfondie du français à l'écrit et à l'oral.</li>
+              <li>Argumentation structurée, synthèse et communication professionnelle.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cert__img"><i class="fa-solid fa-cubes"></i><img src="certifs/fablab.jpg" alt="FABLAB Fabrication numérique & prototypage" data-i18n-alt="cFablabAlt" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="card__body">
+            <span class="card__cat" data-i18n="cFablabCat">FABLAB · Fabrication numérique &amp; prototypage</span>
+            <h3 data-i18n="cFablabTitle">FABLAB Fabrication numérique &amp; prototypage</h3>
+            <ul class="bul" data-i18n="cFablabList">
+              <li>Fabrication numérique et prototypage rapide.</li>
+              <li>Conception, réalisation et test de prototypes techniques.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cert__img"><i class="fa-solid fa-gem"></i><img src="certifs/lvmh.jpg" alt="Inside LVMH Certificate" data-i18n-alt="c1Alt" loading="lazy" onerror="this.style.display='none'" /><span class="cert__year">2026</span></div>
+          <div class="card__body">
+            <span class="card__cat" data-i18n="c1Cat">LVMH · Luxe</span>
+            <h3>Inside LVMH Certificate</h3>
+            <span class="card__sub">Moët Hennessy Louis Vuitton — Creation &amp; Branding · Operations &amp; Supply Chain</span>
+            <ul class="bul" data-i18n="c1List">
+              <li>Exploration de l'industrie du luxe et de ses enjeux stratégiques, économiques et sociétaux.</li>
+              <li>Création, identité de marque et stratégie de positionnement.</li>
+              <li>Stratégies opérationnelles et gestion de la chaîne d'approvisionnement.</li>
+              <li>Innovation, excellence opérationnelle et création de valeur.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cert__img"><i class="fa-solid fa-brain"></i><img src="certifs/ibm.jpg" alt="Certificat IBM SkillsBuild" data-i18n-alt="c2Alt" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="card__body">
+            <span class="card__cat">IBM SkillsBuild</span>
+            <h3>Artificial Intelligence Fundamentals</h3>
+            <ul class="bul" data-i18n="c2List">
+              <li>IA, Machine Learning, Deep Learning.</li>
+              <li>Computer Vision et NLP.</li>
+              <li>Éthique de l'intelligence artificielle.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cert__img"><i class="fa-solid fa-list-check"></i><img src="certifs/hp-life.jpg" alt="Certificat HP LIFE" data-i18n-alt="c3Alt" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="card__body">
+            <span class="card__cat">HP LIFE</span>
+            <h3>Agile Project Management</h3>
+            <ul class="bul" data-i18n="c3List">
+              <li>Méthodes Agile et Scrum.</li>
+              <li>Organisation et planification.</li>
+              <li>Gestion de projet et satisfaction client.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cert__img"><i class="fa-solid fa-bullhorn"></i><img src="certifs/hubspot.jpg" alt="Certificat HubSpot Academy" data-i18n-alt="c4Alt" loading="lazy" onerror="this.style.display='none'" /></div>
+          <div class="card__body">
+            <span class="card__cat">HubSpot Academy</span>
+            <h3>Digital Marketing Certification</h3>
+            <ul class="bul" data-i18n="c4List">
+              <li>Marketing digital.</li>
+              <li>SEO et stratégie de contenu.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--todo">
+          <div class="cert__img"><i class="fa-solid fa-plus"></i></div>
+          <div class="card__body">
+            <span class="card__cat" data-i18n="c5Cat">À compléter</span>
+            <h3 data-i18n="c5Title">Nouvelle certification</h3>
+            <p data-i18n="c5Desc">Ajoute ici une future certification (titre, organisme, contenu).</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ===== Expériences ===== -->
+    <div id="tab-exp" class="tab-panel">
+      <div class="cards">
+        <article class="card card--exp">
+          <div class="card__body">
+            <div class="exp__top"><span class="exp__date" data-i18n="eCasaDate">Bénévolat · Organisation événementielle</span><i class="fa-solid fa-person-running"></i></div>
+            <h3 data-i18n="eCasaTitle">Course de Casablanca — 13 et 12ème édition</h3>
+            <span class="card__sub" data-i18n="eCasaSub">Bénévolat · Organisation événementielle</span>
+            <ul class="bul" data-i18n="eCasaList">
+              <li>Coordination logistique de la course (10 km adultes &amp; parcours enfants).</li>
+              <li>Gestion des flux de participants et garantie de la sécurité des coureurs.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--exp">
+          <div class="card__body">
+            <div class="exp__top"><span class="exp__date" data-i18n="eTheatreDate">Événementiel culturel</span><i class="fa-solid fa-masks-theater"></i></div>
+            <h3 data-i18n="eTheatreTitle">Organisation d’événements — Théâtre Mohammed V</h3>
+            <span class="card__sub" data-i18n="eTheatreSub">Coordination &amp; Logistique</span>
+            <ul class="bul" data-i18n="eTheatreList">
+              <li>Participation à la coordination et à la gestion d’événements culturels.</li>
+              <li>Appui logistique et organisationnel.</li>
+              <li>Contribution à la communication et à la visibilité des événements.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--exp">
+          <div class="card__body">
+            <div class="exp__top"><span class="exp__date" data-i18n="eEtoileDate">Service Client &amp; Réseaux Sociaux</span><i class="fa-solid fa-share-nodes"></i></div>
+            <h3 data-i18n="eEtoileTitle">L’Étoile de Salé</h3>
+            <span class="card__sub" data-i18n="eEtoileSub">Responsable Service Client &amp; Réseaux Sociaux</span>
+            <ul class="bul" data-i18n="eEtoileList">
+              <li>Accueil client, conseils personnalisés.</li>
+              <li>Gestion de contenus et animation des réseaux sociaux.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--exp">
+          <div class="card__body">
+            <div class="exp__top"><span class="exp__date" data-i18n="e1Date">Novembre 2025 – Présent</span><i class="fa-solid fa-chalkboard-user"></i></div>
+            <h3 data-i18n="e1Title">Formatrice en français &amp; communication</h3>
+            <span class="card__sub">Institut Privé International Supérieur DTLFS — Mohammedia</span>
+            <ul class="bul" data-i18n="e1List">
+              <li>Conception et animation de formations en français, en présentiel et à distance, adaptées à différents profils et niveaux.</li>
+              <li>Développement des compétences en communication orale, écrite et interpersonnelle.</li>
+              <li>Création de supports pédagogiques interactifs et intégration d'outils numériques.</li>
+              <li>Gestion et animation de groupes, favorisant la participation et la dynamique collective.</li>
+              <li>Accompagnement individualisé, évaluation des acquis et suivi de la progression.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--exp">
+          <div class="card__body">
+            <div class="exp__top"><span class="exp__date" data-i18n="e2Date">Projet personnel</span><i class="fa-solid fa-bullhorn"></i></div>
+            <h3 data-i18n="e2Title">Gestion de projet &amp; développement commercial</h3>
+            <span class="card__sub" data-i18n="e2Sub">Réseaux sociaux &amp; visibilité</span>
+            <ul class="bul" data-i18n="e2List">
+              <li>Pilotage de projets de leur conception à leur réalisation : planification stratégique, coordination et suivi opérationnel.</li>
+              <li>Élaboration de stratégies de communication et de positionnement pour renforcer la visibilité.</li>
+              <li>Actions de promotion et de marketing digital sur les réseaux sociaux et autres canaux.</li>
+              <li>Participation au développement commercial et valorisation de l'offre auprès des publics cibles.</li>
+              <li>Analyse des retombées et optimisation des stratégies selon les objectifs fixés.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card card--exp">
+          <div class="card__body">
+            <div class="exp__top"><span class="exp__date" data-i18n="e3Date">Stage d'un mois · 2026</span><i class="fa-solid fa-building-columns"></i></div>
+            <h3 data-i18n="e3Title">Stagiaire — Systèmes d'information &amp; environnement organisationnel</h3>
+            <span class="card__sub">Mutuelle de Prévoyance Sociale des Cheminots (MPSC)</span>
+            <ul class="bul" data-i18n="e3List">
+              <li>Découverte du fonctionnement organisationnel et des processus de gestion d'un organisme de prévoyance sociale.</li>
+              <li>Familiarisation avec les systèmes d'information et les circuits de traitement des données administratives.</li>
+              <li>Analyse des processus internes et des enjeux de gestion et de fiabilité de l'information.</li>
+              <li>Découverte des enjeux de digitalisation et d'optimisation des processus.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- ===== Compétences & Outils ===== -->
+    <div id="tab-tech" class="tab-panel">
+      <div class="tiles">
+        <div class="tile"><i class="fa-solid fa-brain"></i><p data-i18n="tMevislabName">MeVisLab</p><small data-i18n="tMevislabSmall">Imagerie 3D</small></div>
+        <div class="tile"><i class="fa-solid fa-code"></i><p data-i18n="tVscodeName">VS Code</p><small data-i18n="tVscodeSmall">Environnement dev</small></div>
+        <div class="tile"><i class="fa-brands fa-python"></i><p data-i18n="tPythonName">Python</p><small data-i18n="tPythonSmall">Programmation &amp; Data</small></div>
+        <div class="tile"><span class="tile__t">C</span><p data-i18n="tCName">Langage C</p><small data-i18n="tCSmall">Programmation</small></div>
+        <div class="tile"><span class="tile__t">C++</span><p data-i18n="tCppName">C++</p><small data-i18n="tCppSmall">Programmation</small></div>
+        <div class="tile"><i class="fa-solid fa-database"></i><p data-i18n="tSqlName">SQL</p><small data-i18n="tSqlSmall">Bases de données</small></div>
+        <div class="tile"><i class="fa-solid fa-server"></i><p data-i18n="tOracleName">Oracle</p><small data-i18n="tOracleSmall">Bases de données</small></div>
+        <div class="tile"><i class="fa-solid fa-globe"></i><p data-i18n="tWebName">Développement Web</p><small data-i18n="tWebSmall">Web</small></div>
+        <div class="tile"><i class="fa-solid fa-cube"></i><p data-i18n="tSolidworksName">SolidWorks</p><small data-i18n="tSolidworksSmall">CAO / DAO</small></div>
+        <div class="tile"><i class="fa-solid fa-gears"></i><p data-i18n="tAutoName">Automatisme</p><small data-i18n="tAutoSmall">Systèmes automatisés</small></div>
+      </div>
+
+      <div class="skillbox">
+        <div>
+          <h4 data-i18n="sb1Title"><i class="fa-solid fa-code"></i>Programmation &amp; Web</h4>
+          <ul data-i18n="sb1List">
+            <li>Python · Langage C · C++</li>
+            <li>Développement Web</li>
+            <li>VS Code</li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="sb2Title"><i class="fa-solid fa-database"></i>Bases de données &amp; Imagerie</h4>
+          <ul data-i18n="sb2List">
+            <li>SQL · Oracle</li>
+            <li>MeVisLab</li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="sb3Title"><i class="fa-solid fa-pen-ruler"></i>Conception &amp; Systèmes</h4>
+          <ul data-i18n="sb3List">
+            <li>SolidWorks</li>
+            <li>Automatisme</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <h2 class="contact__title reveal" data-i18n="contactTitle">Construisons<br /><span>l'avenir</span><br />ensemble.</h2>
+
+    <div class="contact__side reveal">
+      <a class="btn" href="mailto:salma.raouj@email.com" data-i18n="contactBtn">M'écrire <span>↗</span></a>
+      <ul class="socials">
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+      <p class="mail">salma.raouj@email.com</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__big" aria-hidden="true">Salma Raouj</div>
+    <p data-i18n="footerCopy">© <span id="year">2026</span> Salma Raouj — Tous droits réservés.</p>
+  </footer>
+
+  <script>
+// ===== Traduction complète du portfolio FR / ANG =====
+const translations = {
+  fr: {
+    pageTitle: "Salma Raouj — Portfolio 2026",
+    metaDesc: "Salma Raouj, ingénieure en Génie Digital et Intelligence Artificielle. Portfolio 2026.",
+    navStatus: "<i></i> Disponible pour<br />stages &amp; collaborations",
+    navAbout: "À propos",
+    navParcours: "Parcours",
+    navPortfolio: "Portfolio",
+    navContact: "Contact",
+    langAria: "Choix de langue",
+    menuAria: "Menu",
+    portraitAlt: "Portrait de Salma Raouj",
+    tagLeft: "Portfolio<small>Génie Digital &amp; IA</small>",
+    tagRight: "2026<small>Ingénieure</small>",
+    cvBtn: "Télécharger mon CV <span>↗</span>",
+    cvHref: "./cv-fr.pdf",
+    scroll: "Scroll",
+    recapAria: "Aperçu du portfolio",
+    recapCertsN: "7 Certifications",
+    recapCertsD: "DELF C1, FABLAB, LVMH, IBM…",
+    recapExpN: "6 Expériences",
+    recapExpD: "Événementiel, service client, stage MPSC…",
+    recapProjN: "3 Projets",
+    recapProjD: "MEDIEXPERT, SUPCARD, IRM 3D",
+    bandText: "Innover <em>grâce à</em> l'intelligence artificielle",
+    aboutTitle: "Ce que <span>je fais</span> /",
+    aboutBio: "Actrice proactive de la <strong>transformation digitale</strong> et de l’<strong>innovation</strong>, avec un intérêt particulier pour l’<strong>intelligence artificielle</strong>. Esprit analytique, leadership et vision stratégique à long terme, je m’attache à transformer les idées en plans d’action concrets, à piloter la performance à travers des KPI et à contribuer à une prise de décision éclairée pour accompagner le changement et créer de la valeur.",
+    s1Title: "Intelligence Artificielle appliquée",
+    s1Desc: "Conception et exploitation de modèles d'IA appliqués aux données complexes pour soutenir l'analyse, la prévention et l'aide à la décision.",
+    s2Title: "Data science, analyse et valorisation des données",
+    s2Desc: "Exploration, structuration et analyse des données pour en extraire des enseignements fiables et créer de la valeur.",
+    s3Title: "Pilotage de la performance (KPI &amp; BI)",
+    s3Desc: "Définition d'indicateurs et création de tableaux de bord pour suivre la performance et éclairer les décisions.",
+    s4Title: "Développement de solutions numériques intelligentes",
+    s4Desc: "Conception d'applications et d'outils numériques intelligents, du prototype à la solution utilisable au quotidien.",
+    s5Title: "Transformation digitale",
+    s5Desc: "Accompagnement du changement et déploiement de solutions numériques pour moderniser les pratiques et créer de la valeur.",
+    s6Title: "Systèmes d'information et digitalisation des organisations",
+    s6Desc: "Compréhension des circuits de données et des processus pour digitaliser, fiabiliser et optimiser le fonctionnement des organisations.",
+    s7Title: "Gestion de projets et amélioration des processus",
+    s7Desc: "Transformation des idées en plans d'action concrets, avec méthodes agiles, suivi rigoureux et amélioration continue des processus.",
+    s8Title: "Protection &amp; sécurité des données sensibles",
+    s8Desc: "Attention portée à la confidentialité, à la sécurité et à l'usage responsable des données critiques.",
+    parcoursTitle: "Mon <span>parcours</span> /",
+    step1When: "En cours<small>Cycle ingénieur</small>",
+    step1Title: "Génie Digital &amp; Intelligence Artificielle",
+    step1Desc: "Formation d'ingénieure à la croisée du numérique, de l'intelligence artificielle et des systèmes intelligents&nbsp;: data science, développement logiciel et systèmes d'information.",
+    step2When: "Avant<small>Cycle préparatoire</small>",
+    step2Title: "Classes préparatoires intégrées",
+    step2Desc: "Socle solide en mathématiques, physique et informatique, ainsi que la rigueur et la méthode de travail qui guident mes projets aujourd'hui.",
+    showcaseTitle: "Portfolio <span>Showcase</span>",
+    showcaseSub: "Mes projets, mes certifications, mes expériences et les outils que je maîtrise.",
+    tabProjects: "Projets",
+    tabCerts: "Certifications",
+    tabExp: "Expériences",
+    tabTech: "Compétences &amp; Outils",
+    p1Cat: "IA Symbolique · Systèmes Intelligents",
+    p1Sub: "Système expert à base de règles pour la préparation administrative de rendez-vous médicaux",
+    p1List: "<li>Assistant intelligent de préparation de dossier patient, IA symbolique.</li><li>Moteur d'inférence à chaînage avant appliqué à l'administration.</li>",
+    p2Cat: "Systèmes Embarqués · NFC / RFID",
+    p2Title: "SUPCARD — Carte NFC Campus Intelligent",
+    p2Desc: "Système complet de paiement et de conversion monétaire en points numériques pour le campus (Buvette, Pressing, Salle de sport). Conception matérielle, modélisation SADT/FAST, module RFID RC522 et microcontrôleur Arduino.",
+    p3Cat: "IRM · Imagerie 3D",
+    p3Title: "Segmentation semi-automatique et volumétrie d'une tumeur cérébrale par croissance de région",
+    p3Desc: "Placement d'un germe dans la tumeur, croissance de région avec intervalle d'intensité réglable, post-traitement morphologique (fermeture), calcul du volume tumoral (mL), superposition colorée du masque sur l'IRM et rendu 3D de la tumeur ; étude de la sensibilité du résultat au seuil choisi.",
+    chipSymAi: "IA symbolique",
+    chipExpert: "Système expert",
+    chipForward: "Chaînage avant",
+    chipCrypto: "Cryptage",
+    seeProject: "Voir le projet <span>↗</span>",
+    cDelfAlt: "DELF C1",
+    cDelfCat: "Langue Française · Certification Officielle",
+    cDelfSub: "Diplôme d'Études en Langue Française — Niveau C1",
+    cDelfList: "<li>Maîtrise approfondie du français à l'écrit et à l'oral.</li><li>Argumentation structurée, synthèse et communication professionnelle.</li>",
+    cFablabAlt: "FABLAB Fabrication numérique & prototypage",
+    cFablabCat: "FABLAB · Fabrication numérique &amp; prototypage",
+    cFablabTitle: "FABLAB Fabrication numérique &amp; prototypage",
+    cFablabList: "<li>Fabrication numérique et prototypage rapide.</li><li>Conception, réalisation et test de prototypes techniques.</li>",
+    c1Alt: "Inside LVMH Certificate",
+    c1Cat: "LVMH · Luxe",
+    c1List: "<li>Exploration de l'industrie du luxe et de ses enjeux stratégiques, économiques et sociétaux.</li><li>Création, identité de marque et stratégie de positionnement.</li><li>Stratégies opérationnelles et gestion de la chaîne d'approvisionnement.</li><li>Innovation, excellence opérationnelle et création de valeur.</li>",
+    c2Alt: "Certificat IBM SkillsBuild",
+    c2List: "<li>IA, Machine Learning, Deep Learning.</li><li>Computer Vision et NLP.</li><li>Éthique de l'intelligence artificielle.</li>",
+    c3Alt: "Certificat HP LIFE",
+    c3List: "<li>Méthodes Agile et Scrum.</li><li>Organisation et planification.</li><li>Gestion de projet et satisfaction client.</li>",
+    c4Alt: "Certificat HubSpot Academy",
+    c4List: "<li>Marketing digital.</li><li>SEO et stratégie de contenu.</li>",
+    c5Cat: "À compléter",
+    c5Title: "Nouvelle certification",
+    c5Desc: "Ajoute ici une future certification (titre, organisme, contenu).",
+    eCasaDate: "Bénévolat · Organisation événementielle",
+    eCasaTitle: "Course de Casablanca — 13 et 12ème édition",
+    eCasaSub: "Bénévolat · Organisation événementielle",
+    eCasaList: "<li>Coordination logistique de la course (10 km adultes &amp; parcours enfants).</li><li>Gestion des flux de participants et garantie de la sécurité des coureurs.</li>",
+    eTheatreDate: "Événementiel culturel",
+    eTheatreTitle: "Organisation d’événements — Théâtre Mohammed V",
+    eTheatreSub: "Coordination &amp; Logistique",
+    eTheatreList: "<li>Participation à la coordination et à la gestion d’événements culturels.</li><li>Appui logistique et organisationnel.</li><li>Contribution à la communication et à la visibilité des événements.</li>",
+    eEtoileDate: "Service Client &amp; Réseaux Sociaux",
+    eEtoileTitle: "L’Étoile de Salé",
+    eEtoileSub: "Responsable Service Client &amp; Réseaux Sociaux",
+    eEtoileList: "<li>Accueil client, conseils personnalisés.</li><li>Gestion de contenus et animation des réseaux sociaux.</li>",
+    e1Date: "Novembre 2025 – Présent",
+    e1Title: "Formatrice en français &amp; communication",
+    e1List: "<li>Conception et animation de formations en français, en présentiel et à distance, adaptées à différents profils et niveaux.</li><li>Développement des compétences en communication orale, écrite et interpersonnelle.</li><li>Création de supports pédagogiques interactifs et intégration d'outils numériques.</li><li>Gestion et animation de groupes, favorisant la participation et la dynamique collective.</li><li>Accompagnement individualisé, évaluation des acquis et suivi de la progression.</li>",
+    e2Date: "Projet personnel",
+    e2Title: "Gestion de projet &amp; développement commercial",
+    e2Sub: "Réseaux sociaux &amp; visibilité",
+    e2List: "<li>Pilotage de projets de leur conception à leur réalisation : planification stratégique, coordination et suivi opérationnel.</li><li>Élaboration de stratégies de communication et de positionnement pour renforcer la visibilité.</li><li>Actions de promotion et de marketing digital sur les réseaux sociaux et autres canaux.</li><li>Participation au développement commercial et valorisation de l'offre auprès des publics cibles.</li><li>Analyse des retombées et optimisation des stratégies selon les objectifs fixés.</li>",
+    e3Date: "Stage d'un mois · 2026",
+    e3Title: "Stagiaire — Systèmes d'information &amp; environnement organisationnel",
+    e3List: "<li>Découverte du fonctionnement organisationnel et des processus de gestion d'un organisme de prévoyance sociale.</li><li>Familiarisation avec les systèmes d'information et les circuits de traitement des données administratives.</li><li>Analyse des processus internes et des enjeux de gestion et de fiabilité de l'information.</li><li>Découverte des enjeux de digitalisation et d'optimisation des processus.</li>",
+    tMevislabName: "MeVisLab",
+    tMevislabSmall: "Imagerie 3D",
+    tVscodeName: "VS Code",
+    tVscodeSmall: "Environnement dev",
+    tPythonName: "Python",
+    tPythonSmall: "Programmation &amp; Data",
+    tCName: "Langage C",
+    tCSmall: "Programmation",
+    tCppName: "C++",
+    tCppSmall: "Programmation",
+    tSqlName: "SQL",
+    tSqlSmall: "Bases de données",
+    tOracleName: "Oracle",
+    tOracleSmall: "Bases de données",
+    tWebName: "Développement Web",
+    tWebSmall: "Web",
+    tSolidworksName: "SolidWorks",
+    tSolidworksSmall: "CAO / DAO",
+    tAutoName: "Automatisme",
+    tAutoSmall: "Systèmes automatisés",
+    sb1Title: "<i class=\"fa-solid fa-code\"></i>Programmation &amp; Web",
+    sb1List: "<li>Python · Langage C · C++</li><li>Développement Web</li><li>VS Code</li>",
+    sb2Title: "<i class=\"fa-solid fa-database\"></i>Bases de données &amp; Imagerie",
+    sb2List: "<li>SQL · Oracle</li><li>MeVisLab</li>",
+    sb3Title: "<i class=\"fa-solid fa-pen-ruler\"></i>Conception &amp; Systèmes",
+    sb3List: "<li>SolidWorks</li><li>Automatisme</li>",
+    contactTitle: "Construisons<br /><span>l'avenir</span><br />ensemble.",
+    contactBtn: "M'écrire <span>↗</span>",
+    footerCopy: "© <span id=\"year\">2026</span> Salma Raouj — Tous droits réservés."
+  },
+  en: {
+    pageTitle: "Salma Raouj — Portfolio 2026",
+    metaDesc: "Salma Raouj, Digital Engineering and Artificial Intelligence Engineer. Portfolio 2026.",
+    navStatus: "<i></i> Open to<br />internships &amp; collaborations",
+    navAbout: "About",
+    navParcours: "Journey",
+    navPortfolio: "Portfolio",
+    navContact: "Contact",
+    langAria: "Language selection",
+    menuAria: "Menu",
+    portraitAlt: "Portrait of Salma Raouj",
+    tagLeft: "Portfolio<small>Digital Eng. &amp; AI</small>",
+    tagRight: "2026<small>Engineer</small>",
+    cvBtn: "Download my Resume <span>↗</span>",
+    cvHref: "./cv-fr.pdf",
+    scroll: "Scroll",
+    recapAria: "Portfolio overview",
+    recapCertsN: "7 Certifications",
+    recapCertsD: "DELF C1, FABLAB, LVMH, IBM…",
+    recapExpN: "6 Experiences",
+    recapExpD: "Events, customer service, MPSC internship…",
+    recapProjN: "3 Projects",
+    recapProjD: "MEDIEXPERT, SUPCARD, 3D MRI",
+    bandText: "Innovating <em>through</em> artificial intelligence",
+    aboutTitle: "What <span>I do</span> /",
+    aboutBio: "Proactive contributor to <strong>digital transformation</strong> and <strong>innovation</strong>, with a strong focus on <strong>artificial intelligence</strong>. Analytical mindset, leadership, and long-term strategic vision—turning ideas into concrete action plans, driving performance through KPIs, and supporting informed decision-making to guide change and create lasting value.",
+    s1Title: "Applied Artificial Intelligence",
+    s1Desc: "Designing and deploying AI models applied to complex data to support analysis, prevention, and decision-making.",
+    s2Title: "Data science, analysis &amp; data valorization",
+    s2Desc: "Exploring, structuring, and analyzing data to extract reliable insights and generate measurable value.",
+    s3Title: "Performance management (KPI &amp; BI)",
+    s3Desc: "Defining indicators and building dashboards to track performance and guide strategic decisions.",
+    s4Title: "Smart digital solutions development",
+    s4Desc: "Building intelligent applications and digital tools, from prototype to everyday usable solutions.",
+    s5Title: "Digital transformation",
+    s5Desc: "Supporting change management and deploying digital solutions to modernize workflows and create value.",
+    s6Title: "Information systems &amp; organizational digitalization",
+    s6Desc: "Understanding data flows and business processes to digitalize, secure, and optimize organizational operations.",
+    s7Title: "Project management &amp; process improvement",
+    s7Desc: "Turning ideas into actionable plans using agile methods, structured tracking, and continuous process improvement.",
+    s8Title: "Sensitive data protection &amp; security",
+    s8Desc: "Strong attention to privacy, security, and responsible handling of critical data.",
+    parcoursTitle: "My <span>journey</span> /",
+    step1When: "In progress<small>Engineering degree</small>",
+    step1Title: "Digital Engineering &amp; Artificial Intelligence",
+    step1Desc: "Engineering training at the intersection of digital technology, artificial intelligence, and intelligent systems: data science, software development, and information systems.",
+    step2When: "Previously<small>Preparatory track</small>",
+    step2Title: "Integrated preparatory classes",
+    step2Desc: "Strong foundation in mathematics, physics, and computer science, along with the rigor and work methodology that guide my projects today.",
+    showcaseTitle: "Portfolio <span>Showcase</span>",
+    showcaseSub: "My projects, certifications, experiences, and technical tools.",
+    tabProjects: "Projects",
+    tabCerts: "Certifications",
+    tabExp: "Experiences",
+    tabTech: "Skills &amp; Tools",
+    p1Cat: "Symbolic AI · Intelligent Systems",
+    p1Sub: "Rule-based expert system for administrative preparation of medical appointments",
+    p1List: "<li>Intelligent patient file preparation assistant, symbolic AI.</li><li>Forward-chaining inference engine applied to administration.</li>",
+    p2Cat: "Embedded Systems · NFC / RFID",
+    p2Title: "SUPCARD — Smart Campus NFC Card",
+    p2Desc: "Complete payment and currency-to-digital-points conversion system for campus facilities (Cafeteria, Laundry, Gym). Hardware design, SADT/FAST modeling, RFID RC522 module, and Arduino microcontroller.",
+    p3Cat: "MRI · 3D Imaging",
+    p3Title: "Semi-automatic segmentation and volumetry of a brain tumor using region growing",
+    p3Desc: "Seed placement inside the tumor, region growing with adjustable intensity range, morphological post-processing (closing), tumor volume calculation (mL), colored mask overlay on MRI, and 3D tumor rendering; sensitivity study to threshold selection.",
+    chipSymAi: "Symbolic AI",
+    chipExpert: "Expert system",
+    chipForward: "Forward chaining",
+    chipCrypto: "Encryption",
+    seeProject: "View project <span>↗</span>",
+    cDelfAlt: "DELF C1",
+    cDelfCat: "French Language · Official Certification",
+    cDelfSub: "Diplôme d'Études en Langue Française — C1 Level",
+    cDelfList: "<li>Advanced proficiency in written and spoken French.</li><li>Structured argumentation, synthesis, and professional communication.</li>",
+    cFablabAlt: "FABLAB Digital Fabrication & Prototyping",
+    cFablabCat: "FABLAB · Digital fabrication &amp; prototyping",
+    cFablabTitle: "FABLAB Digital fabrication &amp; prototyping",
+    cFablabList: "<li>Digital fabrication and rapid prototyping.</li><li>Design, build, and testing of technical prototypes.</li>",
+    c1Alt: "Inside LVMH Certificate",
+    c1Cat: "LVMH · Luxury",
+    c1List: "<li>Exploring the luxury industry and its strategic, economic, and societal challenges.</li><li>Creation, brand identity, and positioning strategy.</li><li>Operational strategies and supply chain management.</li><li>Innovation, operational excellence, and value creation.</li>",
+    c2Alt: "IBM SkillsBuild Certificate",
+    c2List: "<li>AI, Machine Learning, Deep Learning.</li><li>Computer Vision and NLP.</li><li>Ethics of artificial intelligence.</li>",
+    c3Alt: "HP LIFE Certificate",
+    c3List: "<li>Agile and Scrum methodologies.</li><li>Organization and planning.</li><li>Project management and customer satisfaction.</li>",
+    c4Alt: "HubSpot Academy Certificate",
+    c4List: "<li>Digital marketing.</li><li>SEO and content strategy.</li>",
+    c5Cat: "To be completed",
+    c5Title: "Upcoming certification",
+    c5Desc: "Add a future certification here (title, issuer, details).",
+    eCasaDate: "Volunteering · Event organization",
+    eCasaTitle: "Casablanca Run — 12th &amp; 13th editions",
+    eCasaSub: "Volunteering · Event organization",
+    eCasaList: "<li>Logistics coordination for the race (10 km adults &amp; kids track).</li><li>Participant flow management and runner safety assurance.</li>",
+    eTheatreDate: "Cultural events",
+    eTheatreTitle: "Event organization — Mohammed V Theatre",
+    eTheatreSub: "Coordination &amp; Logistics",
+    eTheatreList: "<li>Participation in coordinating and managing cultural events.</li><li>Logistical and organizational support.</li><li>Contribution to event communication and visibility.</li>",
+    eEtoileDate: "Customer Service &amp; Social Media",
+    eEtoileTitle: "L’Étoile de Salé",
+    eEtoileSub: "Customer Service &amp; Social Media Lead",
+    eEtoileList: "<li>Customer welcome and personalized advice.</li><li>Content management and social media engagement.</li>",
+    e1Date: "November 2025 – Present",
+    e1Title: "French &amp; communication trainer",
+    e1List: "<li>Designing and delivering French training sessions, in person and remotely, tailored to different profiles and levels.</li><li>Developing oral, written, and interpersonal communication skills.</li><li>Creating interactive teaching materials and integrating digital tools.</li><li>Facilitating group sessions to encourage participation and collective engagement.</li><li>Individual guidance, skills assessment, and progress tracking.</li>",
+    e2Date: "Personal project",
+    e2Title: "Project management &amp; business development",
+    e2Sub: "Social media &amp; visibility",
+    e2List: "<li>Leading projects from concept to execution: strategic planning, coordination, and operational tracking.</li><li>Developing communication and positioning strategies to strengthen visibility.</li><li>Running digital marketing and promotion campaigns across social media and other channels.</li><li>Supporting business development and presenting the offer to target audiences.</li><li>Analyzing results and optimizing strategies against set goals.</li>",
+    e3Date: "One-month internship · 2026",
+    e3Title: "Intern — Information systems &amp; organizational environment",
+    e3List: "<li>Discovering organizational operations and management processes within a social welfare organization.</li><li>Gaining familiarity with information systems and administrative data processing workflows.</li><li>Analyzing internal processes and data management and reliability challenges.</li><li>Exploring digitalization and process optimization opportunities.</li>",
+    tMevislabName: "MeVisLab",
+    tMevislabSmall: "3D Imaging",
+    tVscodeName: "VS Code",
+    tVscodeSmall: "Dev environment",
+    tPythonName: "Python",
+    tPythonSmall: "Programming &amp; Data",
+    tCName: "C Language",
+    tCSmall: "Programming",
+    tCppName: "C++",
+    tCppSmall: "Programming",
+    tSqlName: "SQL",
+    tSqlSmall: "Databases",
+    tOracleName: "Oracle",
+    tOracleSmall: "Databases",
+    tWebName: "Web Development",
+    tWebSmall: "Web",
+    tSolidworksName: "SolidWorks",
+    tSolidworksSmall: "CAD",
+    tAutoName: "Automation",
+    tAutoSmall: "Automated systems",
+    sb1Title: "<i class=\"fa-solid fa-code\"></i>Programming &amp; Web",
+    sb1List: "<li>Python · C Language · C++</li><li>Web Development</li><li>VS Code</li>",
+    sb2Title: "<i class=\"fa-solid fa-database\"></i>Databases &amp; Imaging",
+    sb2List: "<li>SQL · Oracle</li><li>MeVisLab</li>",
+    sb3Title: "<i class=\"fa-solid fa-pen-ruler\"></i>Design &amp; Systems",
+    sb3List: "<li>SolidWorks</li><li>Automation</li>",
+    contactTitle: "Let's build<br /><span>the future</span><br />together.",
+    contactBtn: "Get in touch <span>↗</span>",
+    footerCopy: "© <span id=\"year\">2026</span> Salma Raouj — All rights reserved."
+  }
+};
+
+function setLang(lang) {
+  const dict = translations[lang] || translations.fr;
+  document.documentElement.lang = lang;
+  document.title = dict.pageTitle;
+
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", dict.metaDesc);
+
+  const cvBtn = document.getElementById("cvBtn");
+  if (cvBtn && dict.cvHref) cvBtn.setAttribute("href", dict.cvHref);
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+  });
+
+  document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+  });
+
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.lang === lang);
+  });
+
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  try { localStorage.setItem("portfolioLang", lang); } catch (e) {}
+}
+
+// ===== Curseur lumineux =====
+const cursor = document.querySelector(".cursor");
+let cx = 0, cy = 0, tx = 0, ty = 0;
+
+window.addEventListener("mousemove", (e) => {
+  tx = e.clientX; ty = e.clientY;
+  cursor.style.opacity = 1;
+});
+(function follow() {
+  cx += (tx - cx) * 0.18;
+  cy += (ty - cy) * 0.18;
+  cursor.style.transform = `translate(${cx}px, ${cy}px)`;
+  requestAnimationFrame(follow);
+})();
+document.querySelectorAll("a, button, .card, .tile, .recap__card").forEach((el) => {
+  el.addEventListener("mouseenter", () => cursor.classList.add("is-big"));
+  el.addEventListener("mouseleave", () => cursor.classList.remove("is-big"));
+});
+
+// ===== Navbar : fond au scroll =====
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 40);
+window.addEventListener("scroll", onScroll);
+onScroll();
+
+// ===== Menu mobile =====
+const burger = document.getElementById("burger");
+const links = document.getElementById("navLinks");
+burger.addEventListener("click", () => {
+  burger.classList.toggle("is-open");
+  links.classList.toggle("is-open");
+});
+links.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    burger.classList.remove("is-open");
+    links.classList.remove("is-open");
+  })
+);
+
+// ===== Onglets du portfolio =====
+function openTab(name, scroll) {
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + name));
+  if (scroll) document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+}
+
+// ===== Apparition au scroll =====
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+  }),
+  { threshold: 0.15 }
+);
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+// ===== Initialisation langue & année =====
+let savedLang = "fr";
+try { savedLang = localStorage.getItem("portfolioLang") || "fr"; } catch (e) {}
+setLang(savedLang);
+  </script>
+</body>
+</html>
